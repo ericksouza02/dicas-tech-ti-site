@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Autorização do TikTok — Dicas Tech TI</title>
+<style>
+  body { margin:0; background:#0a142c; color:#fff; font-family:Inter, system-ui, sans-serif; line-height:1.6; }
+  main { max-width:40rem; margin:0 auto; padding:48px 22px; }
+  h1 { font-size:1.6rem; }
+  p { color:#c7d2e8; }
+  textarea { width:100%; box-sizing:border-box; min-height:7rem; font:14px ui-monospace, Consolas, monospace;
+             background:#16244a; color:#fff; border:2px solid #3b4d7a; border-radius:10px; padding:12px; }
+  button { margin-top:12px; padding:12px 20px; border:0; border-radius:10px; background:#22c55e; color:#0a142c;
+           font-weight:800; font-size:1rem; cursor:pointer; }
+  .erro { color:#fca5a5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Autorização do TikTok</h1>
+  <div id="ok" hidden>
+    <p>Autorização concluída. Copie o código abaixo e cole onde a automação pedir. Ele vale por poucos minutos
+    e só pode ser usado uma vez.</p>
+    <label for="codigo">Código de autorização</label>
+    <textarea id="codigo" readonly></textarea>
+    <button type="button" id="copiar">Copiar código</button>
+  </div>
+  <p id="falha" class="erro" hidden></p>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code');
+  if (code) {
+    document.getElementById('ok').hidden = false;
+    document.getElementById('codigo').value = code;
+    document.getElementById('copiar').onclick = () => {
+      navigator.clipboard.writeText(code).then(() => { document.getElementById('copiar').textContent = 'Copiado!'; });
+    };
+  } else {
+    const f = document.getElementById('falha');
+    f.hidden = false;
+    f.textContent = 'Nenhum código recebido. ' + (p.get('error_description') || p.get('error') || 'Tente autorizar de novo.');
+  }
+  // tira o código da barra de endereço e do histórico
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
